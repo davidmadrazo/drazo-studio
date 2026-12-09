@@ -142,7 +142,7 @@ export const HERRAMIENTAS = [
   },
   {
     name: "panel",
-    description: "Abre tu panel de Drazo Studio (tu semana de virales, tus guardados, tu calendario, tu marca y tu cuenta). Devuelve lo que hace falta para entrar: sigue lo que devuelva.",
+    description: "Abre tu panel de Drazo Studio (tu semana de virales, tus guardados, tus vídeos propuestos, tu calendario, tu marca y tu cuenta). Devuelve lo que hace falta para entrar: sigue lo que devuelva.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -223,7 +223,7 @@ export const HERRAMIENTAS = [
   },
   {
     name: "descubridor",
-    description: "Te enseña los virales que ha encontrado el scroll de tu cuenta de research, aparte de los de tus cuentas de referencia. Cada uno se abre con `viral` por su id.",
+    description: "Te enseña los virales de tu Descubridor, los que encuentra tu cuenta de research y los que descubren las demás cuentas, aparte de los de tus cuentas de referencia. Cada uno se abre con `viral` por su id.",
     inputSchema: { type: "object", properties: {} },
   },
   {
@@ -299,7 +299,7 @@ export const HERRAMIENTAS = [
   },
   {
     name: "guardar_propuesta",
-    description: "Guarda un vídeo en su calendario con su gancho y su guion. Hace falta el sello que devolvió metodo_verificar.",
+    description: "Guarda un vídeo con su gancho y su guion en sus Vídeos propuestos, sin día. Para llevarlo al calendario, pregúntale qué día y usa programar. Hace falta el sello que devolvió metodo_verificar.",
     inputSchema: {
       type: "object",
       properties: {
@@ -310,7 +310,7 @@ export const HERRAMIENTAS = [
         pilar: { type: "string", description: "El pilar de su marca al que pertenece." },
         notas: { type: "string", description: "Notas de grabación." },
         url_origen: { type: "string", description: "El enlace del viral del que parte, si replica uno." },
-        brief_id: { type: "string", description: "Para cambiar un vídeo que ya está en su calendario en vez de crear otro." },
+        brief_id: { type: "string", description: "Para cambiar un vídeo que ya tiene (en Vídeos propuestos o en el calendario) en vez de crear otro. Se queda donde estaba." },
         sello: { type: "object", description: "El sello que devolvió metodo_verificar, tal cual." },
       },
       required: ["gancho"],
@@ -318,7 +318,7 @@ export const HERRAMIENTAS = [
   },
   {
     name: "programar",
-    description: "Pone fecha a un vídeo de su calendario (fecha en ISO con zona, por ejemplo 2026-11-20T18:00:00+01:00) o se la quita (null).",
+    description: "Pone día a un vídeo (fecha en ISO con zona, por ejemplo 2026-11-20T18:00:00+01:00): lo de Vídeos propuestos pasa al calendario. Con null se lo quita: lo que está por grabar vuelve a Vídeos propuestos.",
     inputSchema: {
       type: "object",
       properties: {
@@ -330,7 +330,7 @@ export const HERRAMIENTAS = [
   },
   {
     name: "calendario",
-    description: "Te enseña tus vídeos según su estado: por hacer, programados, grabando o publicados.",
+    description: "Te enseña tus vídeos según su estado. Sin estado, todo lo que está sin publicar: lo de Vídeos propuestos (status proposed, sin día) y lo del calendario. Para filtrar, estado admite proposed, scheduled, recording, ready o published, separados por comas.",
     inputSchema: {
       type: "object",
       properties: {
@@ -363,7 +363,7 @@ export const HERRAMIENTAS = [
   },
   {
     name: "mi_version",
-    description: "Pide a Drazo Studio el guion ya hecho de la versión de la persona de un vídeo de su banco. Solo existe en los planes que lo llevan (si el tuyo no, el servidor lo dice) y el vídeo tiene que estar ya estudiado (por su id de semana o por su enlace). Antes de llamarla, hazle tres preguntas cortas y opcionales: qué va a enseñar suyo, qué cifra o resultado real puede dar y a qué quiere llevar al final; pasa sus respuestas tal cual en que_ensenas, cifra y destino. Tarda un par de minutos. El guion queda guardado en su calendario, sin fecha: entrégaselo tal cual, sin reescribirlo ni añadir consejos tuyos. Para pedir un cambio sobre un guion ya hecho, pasa su brief_id y lo que quiere cambiar en cambio.",
+    description: "Pide a Drazo Studio el guion ya hecho de la versión de la persona de un vídeo de su banco. Solo existe en los planes que lo llevan (si el tuyo no, el servidor lo dice) y el vídeo tiene que estar ya estudiado (por su id de semana o por su enlace). Antes de llamarla, hazle tres preguntas cortas y opcionales: qué va a enseñar suyo, qué cifra o resultado real puede dar y a qué quiere llevar al final; pasa sus respuestas tal cual en que_ensenas, cifra y destino. Tarda un par de minutos. El guion queda guardado en sus Vídeos propuestos, sin día (pregúntale después para qué día lo quiere y usa programar): entrégaselo tal cual, sin reescribirlo ni añadir consejos tuyos. Para pedir un cambio sobre un guion ya hecho, pasa su brief_id y lo que quiere cambiar en cambio.",
     inputSchema: {
       type: "object",
       properties: {

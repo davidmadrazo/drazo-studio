@@ -136,7 +136,7 @@ test("las 26 herramientas, cada una a su ruta y con las tres cabeceras (y sin ma
     assert.equal(peticion.ruta, `/api/studio${ruta}`, nombre)
     assert.equal(peticion.cabeceras["x-drazo-licencia"], LICENCIA)
     assert.match(peticion.cabeceras["x-drazo-instalacion"], /^[0-9a-f-]{36}$/)
-    assert.equal(peticion.cabeceras["x-drazo-plugin"], "3.6.0")
+    assert.equal(peticion.cabeceras["x-drazo-plugin"], "3.7.0")
     assert.equal(peticion.cabeceras["x-drazo-marca"], undefined)
     if (metodo === "POST" && Object.keys(argumentos).length) assert.deepEqual(peticion.cuerpo, argumentos, nombre)
     assert.ok(!resultados[i].result.isError, nombre)
@@ -288,7 +288,7 @@ test("con una clave de cuenta, marcas y usar_marca piden GET /marcas, y la marca
   assert.deepEqual(recibidas.map((p) => [p.metodo, p.ruta]), [
     ["GET", "/api/studio/marcas"], ["GET", "/api/studio/marcas"], ["GET", "/api/studio/estado"], ["GET", "/api/studio/marcas"],
   ])
-  assert.ok(recibidas.every((p) => p.cabeceras["x-drazo-licencia"] === CUENTA && p.cabeceras["x-drazo-plugin"] === "3.6.0"))
+  assert.ok(recibidas.every((p) => p.cabeceras["x-drazo-licencia"] === CUENTA && p.cabeceras["x-drazo-plugin"] === "3.7.0"))
   assert.equal(recibidas[0].cabeceras["x-drazo-marca"], undefined)
   assert.equal(recibidas[1].cabeceras["x-drazo-marca"], undefined)
   assert.equal(recibidas[2].cabeceras["x-drazo-marca"], "cafe-del-mar")
@@ -350,8 +350,8 @@ test("marca_sin_elegir llega con su mensaje y sin la clave", async () => {
   assert.ok(!texto(respuesta).includes(CUENTA) && !texto(respuesta).includes("marca_sin_elegir"))
 })
 
-test("la versión es la 3.6.0 en plugin.json", () => {
-  assert.equal(JSON.parse(readFileSync(path.join(raiz, ".claude-plugin", "plugin.json"), "utf8")).version, "3.6.0")
+test("la versión es la 3.7.0 en plugin.json", () => {
+  assert.equal(JSON.parse(readFileSync(path.join(raiz, ".claude-plugin", "plugin.json"), "utf8")).version, "3.7.0")
 })
 
 test("ningún fichero de plugin/ (salvo lo aparcado) nombra lo que una cuenta de agencia no debe ver", () => {
